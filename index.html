@@ -176,7 +176,7 @@
         <button class="style-btn" onclick="setStyle('anime')">Anime</button>
 
         <br>
-        <button id="generateVideoBtn" onclick="generateVideo()">🎬 Generate Video</button>
+        <<button id="generateVideoBtn" onclick="generateVideo()">🎬 Create Video (Free Option)</button>
         <button id="generateImageBtn" onclick="generateImage()">🖼️ Generate Image</button>
         <button id="generateScriptBtn" onclick="generateScript()">📝 Generate Script</button>
 
@@ -221,40 +221,29 @@
         }
 
         async function generateVideo() {
-            let prompt = document.getElementById("prompt").value.trim();
-            if(selectedStyle) prompt = selectedStyle + " " + prompt;
+    let prompt = document.getElementById("prompt").value.trim();
 
-            if (!prompt) {
-                alert("Please write a description!");
-                return;
-            }
+    if (selectedStyle) {
+        prompt = selectedStyle + " " + prompt;
+    }
 
-            document.getElementById("generateVideoBtn").disabled = true;
-            document.getElementById("loadingText").style.display = "block";
-            document.getElementById("resultVideo").style.display = "none";
-            document.getElementById("resultImage").style.display = "none";
-            document.getElementById("scriptBox").style.display = "none";
-            document.getElementById("downloadBtn").style.display = "none";
-            document.getElementById("whatsappBtn").style.display = "none";
-            document.getElementById("tiktokBtn").style.display = "none";
+    if (!prompt) {
+        alert("Please write a description!");
+        return;
+    }
 
-            try {
-                const video = await puter.ai.txt2vid(prompt);
-currentUrl = video.src;
+    const videoWebsite = "https://magichour.ai/products/text-to-video";
 
-                document.getElementById("resultVideo").src = currentUrl;
-                document.getElementById("resultVideo").style.display = "block";
-                document.getElementById("downloadBtn").style.display = "block";
-                document.getElementById("whatsappBtn").style.display = "inline-block";
-                document.getElementById("tiktokBtn").style.display = "inline-block";
-            } catch (error) {
-                alert("Sorry, something went wrong! Please try again.");
-                console.log(error);
-            }
+    try {
+        window.open(videoWebsite, "_blank");
 
-            document.getElementById("loadingText").style.display = "none";
-            document.getElementById("generateVideoBtn").disabled = false;
-        }
+        await navigator.clipboard.writeText(prompt);
+
+        alert("Your video description has been copied! Paste it into Magic Hour to create your video.");
+    } catch (error) {
+        alert("Magic Hour has opened. Please copy your description and paste it into the video prompt box.");
+    }
+}
 
         async function generateImage() {
             let prompt = document.getElementById("prompt").value.trim();
