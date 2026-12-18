@@ -221,29 +221,29 @@
         }
 
         async function generateVideo() {
-    let prompt = document.getElementById("prompt").value.trim();
+            let prompt = document.getElementById("prompt").value.trim();
 
-    if (selectedStyle) {
-        prompt = selectedStyle + " " + prompt;
-    }
+            if (selectedStyle) {
+                prompt = selectedStyle + " " + prompt;
+            }
 
-    if (!prompt) {
-        alert("Please write a description!");
-        return;
-    }
+            if (!prompt) {
+                alert("Please write a description!");
+                return;
+            }
 
-    const videoWebsite = "https://magichour.ai/products/text-to-video";
+            const videoWebsite = "https://magichour.ai/products/text-to-video";
 
-    try {
-        window.open(videoWebsite, "_blank");
+            try {
+                window.open(videoWebsite, "_blank");
 
-        await navigator.clipboard.writeText(prompt);
+                await navigator.clipboard.writeText(prompt);
 
-        alert("Your video description has been copied! Paste it into Magic Hour to create your video.");
-    } catch (error) {
-        alert("Magic Hour has opened. Please copy your description and paste it into the video prompt box.");
-    }
-}
+                alert("Your video description has been copied! Paste it into Magic Hour to create your video.");
+            } catch (error) {
+                alert("Magic Hour has opened. Please copy your description and paste it into the video prompt box.");
+            }
+        }
 
         async function generateImage() {
             let prompt = document.getElementById("prompt").value.trim();
