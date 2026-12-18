@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0f23, #1a1a40);
+    color: white;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    padding: 40px 20px;
+    transition: background 0.5s, color 0.5s;
+}
+
+.light-mode {
+    background: linear-gradient(135deg, #ffffff, #e6e6ff);
+    color: #111;
+}
+
+.container {
+    max-width: 650px;
+    margin: 0 auto;
+    background: rgba(25, 25, 60, 0.6);
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid #4444ff;
+    box-shadow: 0 0 25px rgba(68, 68, 255, 0.3);
+    transition: background 0.5s;
+}
+
+.light-mode .container {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #9999ff;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+    color: #ff66aa;
+}
+
+.subtitle {
+    color: #bbbbff;
+    margin-bottom: 25px;
+}
+
+.light-mode .subtitle {
+    color: #444488;
+}
+
+textarea {
+    width: 100%;
+    height: 130px;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+}
+
+button {
+    margin-top: 20px;
+    padding: 14px 40px;
+    font-size: 18px;
+    background: linear-gradient(90deg, #ff4477, #ff7744);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:disabled {
+    background: #444;
+    cursor: not-allowed;
+}
+
+.loading {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #ffdd55;
+    display: none;
+}
+
+video, img {
+    margin-top: 25px;
+    width: 100%;
+    border-radius: 15px;
+    display: none;
+}
+
+#downloadBtn {
+    margin-top: 15px;
+    display: none;
+    padding: 12px 30px;
+    background: #22cc66;
+}
+
+.example-btn, .style-btn {
+    margin: 6px;
+    padding: 8px 14px;
+    font-size: 14px;
+    background: #334488;
+}
+
+.examples-title, .style-title, .script-title {
+    margin-top: 15px;
+    margin-bottom: 8px;
+    color: #ffcc77;
+}
+
+.share-btn {
+    margin: 8px;
+    padding: 10px 20px;
+    font-size: 16px;
+    display: none;
+}
+
+#whatsappBtn {
+    background: #25d366;
+}
+
+#tiktokBtn {
+    background: #000000;
+}
+
+#modeBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 15px;
+}
+
+.script-box {
+    background: #222;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    display: none;
+    text-align: left;
+}
+
+.light-mode .script-box {
+    background: #eeeeee;
+}
