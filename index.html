@@ -239,8 +239,8 @@
             document.getElementById("tiktokBtn").style.display = "none";
 
             try {
-                const video = await puter.ai.video.generate(prompt);
-                currentUrl = video.url;
+                const video = await puter.ai.txt2vid(prompt);
+currentUrl = video.src;
 
                 document.getElementById("resultVideo").src = currentUrl;
                 document.getElementById("resultVideo").style.display = "block";
