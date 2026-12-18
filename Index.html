@@ -101,6 +101,21 @@
             margin-bottom: 8px;
             color: #ffcc77;
         }
+
+        .share-btn {
+            margin: 8px;
+            padding: 10px 20px;
+            font-size: 16px;
+            display: none;
+        }
+
+        #whatsappBtn {
+            background: #25d366;
+        }
+
+        #tiktokBtn {
+            background: #000000;
+        }
     </style>
 </head>
 <body>
@@ -124,6 +139,9 @@
         <video id="resultVideo" controls></video>
         <br>
         <button id="downloadBtn" onclick="downloadVideo()">📥 Download Video</button>
+        <br>
+        <button class="share-btn" id="whatsappBtn" onclick="shareWhatsApp()">📱 Share to WhatsApp</button>
+        <button class="share-btn" id="tiktokBtn" onclick="shareTikTok()">🎵 Share to TikTok</button>
     </div>
 
     <script>
@@ -145,6 +163,8 @@
             document.getElementById("loadingText").style.display = "block";
             document.getElementById("resultVideo").style.display = "none";
             document.getElementById("downloadBtn").style.display = "none";
+            document.getElementById("whatsappBtn").style.display = "none";
+            document.getElementById("tiktokBtn").style.display = "none";
 
             try {
                 const video = await puter.ai.video.generate(prompt);
@@ -153,6 +173,8 @@
                 document.getElementById("resultVideo").src = currentVideoUrl;
                 document.getElementById("resultVideo").style.display = "block";
                 document.getElementById("downloadBtn").style.display = "block";
+                document.getElementById("whatsappBtn").style.display = "inline-block";
+                document.getElementById("tiktokBtn").style.display = "inline-block";
             } catch (error) {
                 alert("Sorry, something went wrong! Please try again.");
                 console.log(error);
@@ -167,6 +189,14 @@
             link.href = currentVideoUrl;
             link.download = "ai-generated-video.mp4";
             link.click();
+        }
+
+        function shareWhatsApp() {
+            window.open("https://wa.me/?text=Check%20out%20my%20AI%20generated%20video!%20" + currentVideoUrl, "_blank");
+        }
+
+        function shareTikTok() {
+            window.open("https://www.tiktok.com/upload", "_blank");
         }
     </script>
 </body>
